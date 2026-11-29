@@ -15,7 +15,7 @@ header { background:var(--green); border-bottom:1px solid #bbc4b7 }
 nav { display:flex; flex-wrap:wrap; gap:clamp(.8rem,2.7vw,3rem) }
 nav a,.brand { text-decoration:none }
 .brand { display:inline-flex; align-items:center; gap:.55rem; font:1.55rem Georgia,serif; letter-spacing:-.055em }
-.brand i { font:2rem Georgia,serif; color:#865052 }
+.brand img { display:block; flex:none; }
 footer { background:var(--ink); color:var(--paper) }
 h1,h2,h3,.portrait i,.cover span { font-family:Georgia,"Times New Roman",serif; font-weight:400; line-height:1.03; letter-spacing:-.055em }
 h1 { font-size:clamp(5.1rem,8.8vw,9.6rem); line-height:.9 }
@@ -109,3 +109,55 @@ details p { padding-bottom:1rem }
 @media(max-width:740px) { .prep { grid-template-columns:1fr; gap:1rem } }
 
 .booking-link { display:inline-block; margin:.5rem .6rem; text-underline-offset:.2em }
+
+/* Watercolor artwork frames the copy in the open areas of each painting. */
+.hero {
+  background: #edf1dd url("assets/florals/garden.jpg") center / cover no-repeat;
+  min-height: clamp(32rem, 50vw, 54rem);
+}
+.main-service {
+  background: #faf4ec url("assets/florals/blossom-border.jpg") left center / auto 100% no-repeat;
+  padding-left: max(38%, 2rem);
+}
+.guide {
+  background: url("assets/florals/element2.png") right 5% top 1rem / clamp(8rem, 22vw, 20rem) auto no-repeat, #f8e5e8;
+}
+.about {
+  background: url("assets/florals/botanical-border.jpg") left center / auto 100% no-repeat, #f5f5e9;
+  padding-left: max(18vw, var(--edge));
+}
+.booking {
+  background: url("assets/florals/element.png") right bottom / auto 95% no-repeat, #fae9ee;
+  padding-right: max(20vw, var(--edge));
+}
+.services > h2 {
+  background: url("assets/florals/bouquet.jpg") right center / contain no-repeat;
+  padding-right: 1.5em;
+}
+@media (max-width: 760px) {
+  .hero {
+    background: linear-gradient(to bottom, transparent 8rem, #f1f3e4 16rem), url("assets/florals/garden.jpg") top right / 100% auto no-repeat, #f1f3e4;
+    padding-top: clamp(11rem, 40vw, 16rem);
+  }
+  .main-service { padding-left: 33%; background-size: auto 100%; }
+  .guide { background-size: 6rem auto; background-position: right top; }
+  .about { padding-left: var(--edge); padding-top: 7rem; background-size: auto 8rem; background-position: left top; }
+  .booking { padding-right: var(--edge); padding-bottom: 7rem; background-size: auto 7rem; }
+}
+
+.hero { padding-block: 0; }
+.hero .intro { padding-block: clamp(3rem, 5.5vw, 6rem); }
+.doctor-photo {
+  display: block;
+  align-self: end;
+  justify-self: center;
+  width: 100%;
+  height: clamp(31rem, 49vw, 50rem);
+  object-fit: contain;
+  object-position: center bottom;
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .doctor-photo { grid-row: 1; height: clamp(13rem, 55vw, 20rem); }
+  .hero .intro { padding-block: 1.5rem 3rem; }
+}
